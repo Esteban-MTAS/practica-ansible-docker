@@ -1,0 +1,14 @@
+---
+- name: Instalar aplicaciones en los servidores
+  hosts: servidores
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Instalar cowsay y htop
+      ansible.builtin.apt:
+        name:
+          - cowsay
+          - htop
+        state: present
+        update_cache: true

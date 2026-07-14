@@ -1,0 +1,42 @@
+---
+- name: Configurar los servidores Ubuntu
+  hosts: servidores
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Actualizar el indice de paquetes APT
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Actualizar los paquetes del sistema
+      ansible.builtin.apt:
+        upgrade: dist
+
+    - name: Crear el usuario itla
+      ansible.builtin.user:
+        name: itla
+        comment: Usuario creado por Ansible
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Crear la carpeta app
+      ansible.builtin.file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: "0755"
+
+    - name: Crear el archivo hola.txt
+      ansible.builtin.copy:
+        dest: /home/itla/app/hola.txt
+        content: |
+          Hola desde Ansible.
+          Este archivo fue creado automaticamente.
+          Servidor: {{ inventory_hostname }}
+        owner: itla
+        group: itla
+        mode: "0644"

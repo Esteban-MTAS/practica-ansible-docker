@@ -1,0 +1,43 @@
+name: practica-ansible-docker
+
+x-servidor-base: &servidor-base
+  image: practica-ubuntu-ssh:latest
+  build:
+    context: .
+  restart: unless-stopped
+
+services:
+  servidor1:
+    <<: *servidor-base
+    container_name: servidor1
+    hostname: servidor1
+    ports:
+      - "2221:22"
+
+  servidor2:
+    <<: *servidor-base
+    container_name: servidor2
+    hostname: servidor2
+    ports:
+      - "2222:22"
+
+  servidor3:
+    <<: *servidor-base
+    container_name: servidor3
+    hostname: servidor3
+    ports:
+      - "2223:22"
+
+  servidor4:
+    <<: *servidor-base
+    container_name: servidor4
+    hostname: servidor4
+    ports:
+      - "2224:22"
+
+  servidor5:
+    <<: *servidor-base
+    container_name: servidor5
+    hostname: servidor5
+    ports:
+      - "2225:22"
